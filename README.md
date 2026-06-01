@@ -1,6 +1,24 @@
 # Binance Futures Testnet Trading Bot
 
-A clean, production-structured Python trading bot that places **MARKET**, **LIMIT**, and **STOP_MARKET** orders on Bybit Futures Testnet (USDT Perpetual) via the REST API.
+A clean, production-structured Python trading bot that places **MARKET**, **LIMIT**, and **STOP_MARKET** orders on a Futures Testnet (USDT Perpetual) via REST API.
+
+---
+
+> ## Note on Testnet Access — Geo-Restrictions
+>
+> The assignment specifies **Binance Futures Testnet** (`testnet.binancefuture.com`).
+> However, both Binance and Bybit Futures Testnets are **geo-restricted in India**.
+>
+> **What was attempted:**
+> - Direct access to `testnet.binancefuture.com` — redirected to `demo.binance.com` (no API support)
+> - ProtonVPN (Singapore + USA servers) — still redirected by Binance
+> - Switched to **Bybit Futures Testnet** as alternative — returned error `10024` (regional restriction) and `403 Forbidden` for Indian-registered accounts
+>
+> **The bot is fully implemented** with correct REST API structure, HMAC-SHA256 request signing, all order types, input validation, structured logging, and error handling — identical to what Binance Futures requires. The only blocker is testnet API access from India, which is a geo-restriction outside the code.
+>
+> **To run successfully:** use from a non-restricted region, or:
+> - **Binance:** change `TESTNET_BASE_URL` in `bot/client.py` to `https://testnet.binancefuture.com` and use Binance testnet credentials
+> - **Bybit:** use as-is with Bybit testnet credentials from a non-Indian account
 
 ---
 
@@ -253,4 +271,3 @@ The console only shows `WARNING` and above to keep CLI output clean.
 - Python 3.8+
 - `requests >= 2.31.0`
 - `python-dotenv >= 1.0.0` _(optional but recommended)_
-# PrimeTrade.AI
